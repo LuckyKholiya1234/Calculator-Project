@@ -1,0 +1,115 @@
+from tkinter import *
+
+root = Tk()
+root.geometry("280x480")
+root.title("Calc Project")
+
+#The Logic behind the calculator
+def click(event):
+    global value
+    text = event.widget.cget("text")
+    print(text)
+    if text == "=":          
+        expression = value.get()
+        expression = expression.replace("x", "*")
+        expression = expression.replace("^", "**")
+        expression = expression.replace("%", "/100")
+        answer = eval(expression)
+        value.set(answer)
+        screen.update()
+    elif text == "AC":
+        value.set("")
+        screen.update()
+    elif text == "<-":
+        value.set(value.get()[:-1])
+        screen.update()    
+    else:
+        value.set(value.get() + text)
+        screen.update()
+
+#For getting the input from the user
+value = StringVar()
+value.set("")
+
+#Screen Defining
+screen = Entry(root, textvar=value, font="lucida 30 bold")
+screen.pack(fill=X, ipadx=8, padx=10,pady=10)
+
+#Buttons packing
+
+f = Frame(root,bg="black",relief=GROOVE)
+bq = Button(f,text="0",font="lucida 18 bold",padx=8.2,pady=8,bg="grey",fg="white")
+bq.pack(side=LEFT,padx=7.3,pady=8)
+bq.bind("<Button-1>", click)
+bx = Button(f,text=".",font="lucida 18 bold",padx=8.2,pady=8,bg="blue")
+bx.pack(side=LEFT,padx=7.3,pady=8)
+bx.bind("<Button-1>", click)
+by= Button(f,text="AC",font="lucida 18 bold",padx=8.2,pady=8,bg="red",fg="white")
+by.pack(side=LEFT,padx=7.3,pady=8)
+by.bind("<Button-1>", click)
+bz = Button(f,text="=",font="lucida 18 bold",padx=8,pady=8,bg="Orange",fg="white")
+bz.pack(side=LEFT,padx=7.3,pady=8)
+bz.bind("<Button-1>", click)
+f.pack(side=BOTTOM,anchor="w",fill=X)
+
+f1 = Frame(root,bg="black",relief=GROOVE)
+b1 = Button(f1,text="7",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b1.pack(side=LEFT,padx=9,pady=8)
+b1.bind("<Button-1>", click)
+b2 = Button(f1,text="8",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b2.pack(side=LEFT,padx=9,pady=8)
+b2.bind("<Button-1>", click)
+b3 = Button(f1,text="9",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b3.pack(side=LEFT,padx=9,pady=8)
+b3.bind("<Button-1>", click)
+bw = Button(f1,text="^",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+bw.pack(side=LEFT,padx=9,pady=8)
+bw.bind("<Button-1>", click)
+f1.pack(side=BOTTOM,anchor="w",fill=X)
+
+f2 = Frame(root,bg="black",relief=GROOVE)
+b4 = Button(f2,text="4",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b4.pack(side=LEFT,padx=8,pady=8)
+b4.bind("<Button-1>", click)
+b5 = Button(f2,text="5",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b5.pack(side=LEFT,padx=8,pady=8)
+b5.bind("<Button-1>", click)
+b6 = Button(f2,text="6",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b6.pack(side=LEFT,padx=8,pady=8)
+b6.bind("<Button-1>", click)
+be = Button(f2,text="%",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+be.pack(side=LEFT,padx=8,pady=8)
+be.bind("<Button-1>", click)
+f2.pack(side=BOTTOM,anchor="w",fill=X)
+
+f3 = Frame(root,bg="black",relief=GROOVE)
+b7 = Button(f3,text="3",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b7.pack(side=LEFT,padx=8,pady=8)
+b7.bind("<Button-1>", click)
+b8 = Button(f3,text="2",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b8.pack(side=LEFT,padx=8,pady=8)
+b8.bind("<Button-1>", click)
+b9 = Button(f3,text="1",font="lucida 18 bold",padx=8,pady=8,bg="grey",fg="white")
+b9.pack(side=LEFT,padx=8,pady=8)
+b9.bind("<Button-1>", click)
+b0 = Button(f3,text="<-",font="lucida 18 bold",padx=8,pady=8,bg="Red",fg="white")
+b0.pack(side=LEFT,padx=8,pady=8)
+b0.bind("<Button-1>", click)
+f3.pack(side=BOTTOM,anchor="w",fill=X)
+
+f4 = Frame(root,bg="black",relief=GROOVE)
+br = Button(f4,text="+",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+br.pack(side=LEFT,padx=9.2,pady=8)
+br.bind("<Button-1>", click)
+bt = Button(f4,text="-",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+bt.pack(side=LEFT,padx=9.2,pady=8)
+bt.bind("<Button-1>", click)
+bu = Button(f4,text="x",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+bu.pack(side=LEFT,padx=9.2,pady=8)
+bu.bind("<Button-1>", click)
+bi = Button(f4,text="/",font="lucida 18 bold",padx=8,pady=8,bg="blue",fg="white")
+bi.pack(side=LEFT,padx=9.2,pady=8)
+bi.bind("<Button-1>", click)
+f4.pack(side=BOTTOM,anchor="w",fill=X)
+
+root.mainloop()
